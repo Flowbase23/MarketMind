@@ -17,3 +17,7 @@ pytest -q
 
 ## Explicit limitations
 This MVP has no live trading, real broker/market-data integrations, authentication, persistence, advanced ML, or production deployment. The seeded prices are for UI/testing only. Do not use it for financial decisions.
+
+## Alpaca guarded mode (explicit opt-in; not production-ready)
+
+The deterministic `PaperBroker` remains the default and the API reports `PAPER`. The optional `AlpacaBroker` reads credentials only at construction and uses the paper endpoint unless `ALPACA_TRADING_MODE=live` **and** `ALPACA_LIVE_CONFIRMATION=I_UNDERSTAND_LIVE_TRADING` are both exact. Live mode is never inferred from credentials or an endpoint. A risk gate is mandatory before every order; the process-local emergency shutdown blocks subsequent orders. Audit entries contain mode, intent, validation, and a minimal broker response, never credentials, headers, URLs, or raw payloads. All tests use mocked HTTP only. No credentials should be placed in this repository; this capability is not production-ready and no live deployment is enabled.
