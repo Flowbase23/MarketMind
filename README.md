@@ -9,6 +9,9 @@ pip install -r requirements.txt
 uvicorn backend.main:app --reload --port 3000
 # visit http://localhost:3000
 pytest -q
+# API health smoke check (in another terminal while uvicorn is running)
+curl -fsS http://localhost:3000/api/health
+# expected: {"status":"ok","mode":"PAPER_ONLY"}
 # or docker compose up --build
 ```
 
