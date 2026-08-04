@@ -2,3 +2,10 @@ services:
   app:
     build: .
     ports: ["3000:3000"]
+    environment:
+      ALPACA_TRADING_MODE: paper
+      AUDIT_DB_PATH: /data/audit.db
+      ENVIRONMENT: production
+    volumes: ["audit-data:/data"]
+volumes:
+  audit-data:

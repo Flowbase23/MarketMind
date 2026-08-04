@@ -3,8 +3,10 @@ from uuid import uuid4
 from .models import Order,Position
 from .risk import HardRiskGate
 class PaperBroker:
-    def __init__(self,risk): self.risk=risk; self.orders=[]; self.positions={}; self.cash=100000.
+    def __init__(self,risk): self.risk=risk; self.orders=[]; self.positions={}; self.cash=100000.; self.shutdown=False
+    def emergency_shutdown(self): self.shutdown=True
     def submit(self,symbol,side,quantity,price,reason):
+        if self.shutdown: raise RuntimeError('emergency shutdown active')
         ok,msg=self.risk.validate(symbol,side,quantity,price)
         status='FILLED' if ok else 'REJECTED';
         if ok:
